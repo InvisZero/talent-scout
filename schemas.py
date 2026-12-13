@@ -1,0 +1,28 @@
+"""Pydantic models that force the LLM to reply in a fixed shape."""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+# Countries the Adzuna API covers, plus a value for everything else.
+CountryCode = Literal[
+    "at", "au", "be", "br", "ca", "ch", "de", "es", "fr", "gb",
+    "in", "it", "mx", "nl", "nz", "pl", "sg", "us", "za", "unsupported",
+]
+
+
+class RequestCheck(BaseModel):
+    is_clear: bool = Field(description="True if a job search can start without asking anything")
+    questions: list[str] = Field(
+        default_factory=list, description="1-3 short questions if not clear, otherwise empty"
+    )
+    role: str = Field(description="Best-guess standard job title")
+    country_code: CountryCode = Field(description="Country of the location")
+    where: str = Field(description="City or state to search; empty string for the whole country")
+    assumptions: list[str] = Field(
+        default_factory=list, description="Guesses made about the request"
+    )
+
+
+class SearchPlan(BaseModel):
+    titles: list[str] = Field(description="2-4 job title variants employers use for this role")
+    max_days_old: int = Field(default=30, description="How recent postings must be, in days")
