@@ -1,0 +1,73 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The hiring market for junior data analysts in Bangalore shows steady activity among prominent financial and technology employers. Companies are actively seeking professionals skilled in core technical languages and data visualization tools.",
+  "insights": [
+    {
+      "finding": "42 relevant postings found; 15 were posted in the last 7 days.",
+      "confidence": "Medium",
+      "postings_behind": 42
+    },
+    {
+      "finding": "Top employers: Eurofins GSC IT DC (2), JPMorganChase (2), BlackRock (2), Smiths Detection (1), Fam (1).",
+      "confidence": "Medium",
+      "postings_behind": 8
+    },
+    {
+      "finding": "Median stated pay is INR 1,100,000 per year (middle 50%: INR 850,000 to 1,525,000 per year). 7% of ads state pay.",
+      "confidence": "Low",
+      "postings_behind": 3
+    },
+    {
+      "finding": "SQL is named in 4 of 42 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 4
+    },
+    {
+      "finding": "Python is named in 3 of 42 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 3
+    },
+    {
+      "finding": "PySpark is named in 2 of 42 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 2
+    },
+    {
+      "finding": "Dax is named in 1 of 42 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 1
+    },
+    {
+      "finding": "Power BI is named in 1 of 42 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 1
+    }
+  ],
+  "recommendations": {
+    "job_title": "Junior Data Analyst",
+    "salary_band": "INR 850,000 to 1,525,000 per year",
+    "salary_confidence": "Low",
+    "top_skills": [
+      "SQL",
+      "Python",
+      "PySpark",
+      "Dax",
+      "Power BI"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "Many employers are vying for the same profile of skilled professionals based on current market demand."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_analysed": 42,
+    "assumptions": [
+      "Location Bangalore is specific enough to search.",
+      "Removed 2 postings judged irrelevant.",
+      "Removed 18 postings whose title is not Junior level.",
+      "Ad text is truncated by the API, so skill counts are likely too low."
+    ]
+  }
+}

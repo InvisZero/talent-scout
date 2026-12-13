@@ -10,7 +10,7 @@ from schemas import BriefText
 from state import AgentState
 
 # (minimum ads for High, minimum ads for Medium); anything below is Low.
-THRESHOLDS = {"demand": (50, 20), "salary": (30, 10), "skill": (20, 8), "employer": (15, 5)}
+THRESHOLDS = {"demand": (50, 20), "salary": (30, 10), "skill": (20, 8), "employer": (10, 5)}
 MIN_DISCLOSURE_FOR_HIGH = 0.3
 
 
@@ -39,7 +39,9 @@ def build_insights(analysis):
     if demand["top_employers"]:
         names = ", ".join(f"{name} ({count})" for name, count in demand["top_employers"])
         ads = sum(count for _, count in demand["top_employers"])
-        add(f"Top employers: {names}.", confidence("employer", ads), ads)
+        # Judged by the leading employer: many one-off employers show no pattern.
+        add(f"Top employers: {names}.",
+            confidence("employer", demand["top_employers"][0][1]), ads)
 
     ads = salary["ads_with_salary"]
     if ads:
@@ -137,7 +139,8 @@ def make_write_brief(llm):
                 "job_title": text.job_title,
                 "salary_band": money(salary),
                 "salary_confidence": confidence("salary", salary["ads_with_salary"]),
-                "top_skills": [name for name, _ in analysis["skills"]["top"][:5]],
+                # A skill seen in only one ad is not worth leading an advert with.
+                "top_skills": [n for n, count in analysis["skills"]["top"] if count > 1][:5],
             },
             "outlook": {"rating": text.outlook, "reason": text.outlook_reason},
             "run_notes": {
