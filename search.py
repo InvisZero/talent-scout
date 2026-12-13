@@ -87,10 +87,14 @@ def broaden(state: AgentState) -> dict:
         plan["max_days_old"] = 90
         change = "included postings up to 90 days old"
     else:
+        # Widen one level at a time: city to its state, otherwise to the country.
+        region = state["check"].get("state", "")
+        city = plan["where"]
+        plan["where"] = region if city and region.lower() not in ("", city.lower()) else ""
         plan["max_days_old"] = 180
-        plan["where"] = ""
         plan["keywords"] = ""
-        change = "searched the whole country, up to 180 days old, without the remote filter"
+        area = plan["where"] or "the whole country"
+        change = f"searched {area}, up to 180 days old, without the remote filter"
     note = f"Too few postings ({len(state['postings'])}), so {change}."
     return {"plan": plan, "attempt": attempt, "run_notes": state["run_notes"] + [note]}
 

@@ -32,7 +32,7 @@ GENERIC = {"analytics", "data analytics", "data analysis", "business intelligenc
 SENIOR_WORDS = r"\b(senior|sr|lead|principal|manager|head|director)\b"
 JUNIOR_WORDS = r"\b(junior|jr|intern|trainee|fresher|graduate)\b"
 DISPLAY = {"ai": "AI", "pyspark": "PySpark", "dax": "DAX",
-           "rag": "RAG", "generative ai": "Generative AI", "agentic ai": "Agentic AI", "sql": "SQL", "aws": "AWS", "postgresql": "PostgreSQL", "power bi": "Power BI",
+           "rag": "RAG", "qa/qc": "QA/QC", "generative ai": "Generative AI", "agentic ai": "Agentic AI", "sql": "SQL", "aws": "AWS", "postgresql": "PostgreSQL", "power bi": "Power BI",
            "javascript": "JavaScript", "etl": "ETL"}
 
 
@@ -151,6 +151,12 @@ def merge_analysis(state: AgentState) -> dict:
     now = datetime.now(timezone.utc)
     ages = [a for a in (age_in_days(j["created"], now) for j in jobs) if a is not None]
     employers = Counter(j["company"] for j in jobs if j["company"])
+
+    if employers and len(jobs) >= 30:
+        name, count = employers.most_common(1)[0]
+        if count / len(jobs) >= 0.25:
+            notes.append(f"{name} posted {count / len(jobs):.0%} of the ads, "
+                         "which can skew pay and skills.")
 
     salary, salary_notes = salary_stats(
         jobs, state["check"]["country_code"], state["request"]["currency"]

@@ -105,9 +105,15 @@ def make_write_brief(llm):
         analysis, check = state["analysis"], state["check"]
         total = analysis["demand"]["relevant_postings"]
         location = state["request"]["location"]
-        if check["where"] and check["where"].lower() != location.lower():
-            location = check["where"]
         notes = list(state["run_notes"])
+        # Name the area that was really searched, which may be wider than requested.
+        searched = state.get("plan", {}).get("where", check["where"])
+        if searched:
+            location = searched
+        elif check["where"]:
+            location = f"{check['country_code'].upper()} (nationwide)"
+        if check["where"] and searched.lower() != check["where"].lower():
+            notes.append(f"Figures cover {location}, not only {check['where']}.")
 
         text = BriefText(
             summary=f"Very little evidence was found for {check['role']} in {location}.",

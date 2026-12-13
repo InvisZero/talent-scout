@@ -17,7 +17,11 @@ class RequestCheck(BaseModel):
     )
     role: str = Field(description="Best-guess standard job title")
     country_code: CountryCode = Field(description="Country of the location")
-    where: str = Field(description="City or state to search; empty string for the whole country")
+    where: str = Field(
+        description="ONE city or state name a job site recognises (never a region such as "
+        "'North Texas'); empty string for the whole country"
+    )
+    state: str = Field(default="", description="State or province containing it, else empty")
     assumptions: list[str] = Field(
         default_factory=list, description="Guesses made about the request"
     )
