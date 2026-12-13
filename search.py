@@ -14,15 +14,22 @@ def make_plan_search(llm):
     def plan_search(state: AgentState) -> dict:
         check, request = state["check"], state["request"]
         plan = planner.invoke(
-            "Plan a job search. Give short title variants as employers write them.\n"
+            "Plan a job search. Give 3 different job titles employers use for this work.\n"
+            "Do not just add words to the role (Junior, Senior, Lead): a title search for "
+            "the role already finds those. If a seniority is given, ignore that rule.\n"
             f"Role: {check['role']}\nSeniority: {request['seniority'] or 'any'}"
         )
-        titles = [t.strip() for t in plan.titles if t.strip()][:4] or [check["role"]]
+        # The role itself is always searched first; repeats are removed.
+        titles = {}
+        for title in [check["role"], *plan.titles]:
+            if title.strip():
+                titles.setdefault(title.strip().lower(), title.strip())
+        titles = list(titles.values())[:4]
         return {
             "plan": {
                 "titles": titles,
                 "where": check["where"],
-                "max_days_old": min(max(plan.max_days_old, 14), 45),
+                "max_days_old": 30,
                 "keywords": "remote" if request["work_mode"] == "remote" else "",
                 "target": TARGET_POSTINGS,
             },
@@ -45,16 +52,19 @@ def make_fetch(llm):
             f"Plan: {plan}\nPostings so far: {len(state['postings'])}"
         )
         calls = reply.tool_calls[:4]
-        if not calls:   # fallback if the model answers in text
-            calls = [
-                {"name": "search_jobs", "args": {"title": title}, "id": f"c{i}", "type": "tool_call"}
-                for i, title in enumerate(plan["titles"])
-            ]
+        # Make sure every planned title is searched, even if the model skipped one.
+        asked = {str(call["args"].get("title", "")).lower() for call in calls}
+        calls += [
+            {"name": "search_jobs", "args": {"title": title}, "id": f"c{i}", "type": "tool_call"}
+            for i, title in enumerate(plan["titles"])
+            if title.lower() not in asked
+        ]
 
         postings, notes = list(state["postings"]), list(state["run_notes"])
         for call in calls:
-            # The area and date range come from the plan, so the model cannot drift.
-            args = {**call["args"], "where": plan["where"], "max_days_old": plan["max_days_old"]}
+            # Area, dates and depth are fixed in code, so results are consistent.
+            args = {**call["args"], "where": plan["where"], "max_days_old": plan["max_days_old"],
+                    "pages": 3}
             try:
                 result = search_jobs.invoke({**call, "args": args})
             except ValueError:                          # badly formed arguments
