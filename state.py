@@ -28,4 +28,7 @@ class AgentState(TypedDict, total=False):
     batch_results: Annotated[list[dict], operator.add]
     batch_errors: Annotated[list[str], operator.add]
     analysis: dict              # demand, salary and skills figures
+    brief: dict                 # the final brief (JSON form)
+    brief_markdown: str
+    brief_folder: str           # where the files were saved
     run_notes: list[str]        # assumptions and events, shown in the final brief

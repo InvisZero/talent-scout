@@ -4,6 +4,7 @@ import time
 from langgraph.graph import END, START, StateGraph
 
 from analyse import fan_out, make_analyse_batch, merge_analysis
+from brief import make_write_brief
 from nodes import (clarify, finalize_request, intake, make_check_request,
                    route_after_check, route_country, unsupported_country)
 from search import broaden, finish_search, make_fetch, make_plan_search, route_after_fetch
@@ -54,5 +55,7 @@ def build_graph(llm, checkpointer):
         "finish_search", fan_out, ["analyse_batch", "merge_analysis"]
     )
     builder.add_edge("analyse_batch", "merge_analysis")
-    builder.add_edge("merge_analysis", END)
+    builder.add_node("write_brief", logged("write_brief", make_write_brief(llm)))
+    builder.add_edge("merge_analysis", "write_brief")
+    builder.add_edge("write_brief", END)
     return builder.compile(checkpointer=checkpointer)

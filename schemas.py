@@ -36,3 +36,10 @@ class PostingSkills(BaseModel):
 
 class BatchSkills(BaseModel):
     postings: list[PostingSkills]
+
+
+class BriefText(BaseModel):
+    summary: str = Field(description="2-3 sentences on this market, without any numbers")
+    job_title: str = Field(description="Suggested job title for the advert")
+    outlook: Literal["Favourable", "Competitive", "Hard to fill"]
+    outlook_reason: str = Field(description="One line, without any numbers")
