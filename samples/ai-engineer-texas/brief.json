@@ -1,0 +1,81 @@
+{
+  "role": "AI Engineer",
+  "location": "Texas",
+  "summary": "The Texas hiring market for artificial intelligence professionals shows steady employer activity driven by prominent consulting and technology firms. Candidates are expected to possess strong proficiency in core programming languages and modern machine learning frameworks.",
+  "insights": [
+    {
+      "finding": "176 relevant postings found; 78 were posted in the last 7 days.",
+      "confidence": "High",
+      "postings_behind": 176
+    },
+    {
+      "finding": "Top employers: Deloitte (13), Photon (8), IBM (8), Lockheed Martin (6), Inabia Software & Consulting Inc. (3).",
+      "confidence": "High",
+      "postings_behind": 38
+    },
+    {
+      "finding": "Median stated pay is USD 152,100 per year (middle 50%: USD 118,350 to 235,500 per year). 10% of ads state pay.",
+      "confidence": "Medium",
+      "postings_behind": 17
+    },
+    {
+      "finding": "Python is named in 20 of 176 ads checked.",
+      "confidence": "High",
+      "postings_behind": 20
+    },
+    {
+      "finding": "Generative Ai is named in 20 of 176 ads checked.",
+      "confidence": "High",
+      "postings_behind": 20
+    },
+    {
+      "finding": "Machine Learning is named in 19 of 176 ads checked.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    },
+    {
+      "finding": "Rag is named in 11 of 176 ads checked.",
+      "confidence": "Medium",
+      "postings_behind": 11
+    },
+    {
+      "finding": "Agentic Ai is named in 8 of 176 ads checked.",
+      "confidence": "Medium",
+      "postings_behind": 8
+    }
+  ],
+  "recommendations": {
+    "job_title": "AI Engineer",
+    "salary_band": "USD 118,350 to 235,500 per year",
+    "salary_confidence": "Medium",
+    "top_skills": [
+      "Python",
+      "Generative Ai",
+      "Machine Learning",
+      "Rag",
+      "Agentic Ai"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "Based on a judgment of high employer demand and active job postings across the region."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What specific type of engineer are you looking for?",
+        "answer": "AI"
+      },
+      {
+        "question": "Which city or region in Texas would you like to search in?",
+        "answer": "Any"
+      }
+    ],
+    "postings_analysed": 176,
+    "assumptions": [
+      "Searches across the entire state of Texas as 'Any' was specified for the location.",
+      "Removed 13 postings judged irrelevant.",
+      "Ad text is truncated by the API, so skill counts are likely too low."
+    ]
+  }
+}

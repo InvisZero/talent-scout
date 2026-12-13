@@ -12,11 +12,20 @@ from state import AgentState
 # (minimum ads for High, minimum ads for Medium); anything below is Low.
 THRESHOLDS = {"demand": (50, 20), "salary": (30, 10), "skill": (20, 8), "employer": (10, 5)}
 MIN_DISCLOSURE_FOR_HIGH = 0.3
+MIN_SKILL_SHARE_FOR_HIGH = 0.3
 
 
 def confidence(kind, ads):
     high, medium = THRESHOLDS[kind]
     return "High" if ads >= high else "Medium" if ads >= medium else "Low"
+
+
+def skill_confidence(count, checked):
+    """High also needs the skill to be in a good share of the ads."""
+    level = confidence("skill", count)
+    if level == "High" and count / checked < MIN_SKILL_SHARE_FOR_HIGH:
+        return "Medium"
+    return level
 
 
 def money(salary):
@@ -57,7 +66,7 @@ def build_insights(analysis):
 
     for name, count in skills["top"][:5]:
         add(f"{name} is named in {count} of {skills['postings_checked']} ads checked.",
-            confidence("skill", count), count)
+            skill_confidence(count, skills["postings_checked"]), count)
     return insights
 
 

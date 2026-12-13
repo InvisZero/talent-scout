@@ -69,7 +69,7 @@ Judgement calls, not statistical tests. Below "Medium" is "Low".
 |---|---|---|---|
 | Demand | relevant postings | 50 | 20 |
 | Pay | postings stating pay (High also needs 30% disclosure) | 30 | 10 |
-| Skill | postings naming it | 20 | 8 |
+| Skill | postings naming it (High also needs 30% of ads checked) | 20 | 8 |
 | Employers | postings from the top employer | 10 | 5 |
 
 ## Known limitations

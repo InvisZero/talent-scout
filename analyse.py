@@ -31,7 +31,8 @@ GENERIC = {"analytics", "data analytics", "data analysis", "business intelligenc
 # Title words that do not fit the requested seniority.
 SENIOR_WORDS = r"\b(senior|sr|lead|principal|manager|head|director)\b"
 JUNIOR_WORDS = r"\b(junior|jr|intern|trainee|fresher|graduate)\b"
-DISPLAY = {"ai": "AI", "pyspark": "PySpark", "dax": "DAX", "sql": "SQL", "aws": "AWS", "postgresql": "PostgreSQL", "power bi": "Power BI",
+DISPLAY = {"ai": "AI", "pyspark": "PySpark", "dax": "DAX",
+           "rag": "RAG", "generative ai": "Generative AI", "agentic ai": "Agentic AI", "sql": "SQL", "aws": "AWS", "postgresql": "PostgreSQL", "power bi": "Power BI",
            "javascript": "JavaScript", "etl": "ETL"}
 
 
