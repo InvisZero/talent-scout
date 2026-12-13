@@ -34,6 +34,7 @@ def _get(url, params, attempts=3):
         except ValueError:
             problem = "reply was not valid JSON"
         if attempt < attempts - 1:
+            print(f"   Adzuna problem ({problem}), retrying...", flush=True)
             time.sleep(2 ** (attempt + 1))              # wait 2s, then 4s
     raise JobsAPIError(problem)
 
@@ -81,6 +82,7 @@ def make_search_tool(country, keywords=""):
         jobs, error = [], ""
         for page in range(1, max(1, min(pages, MAX_PAGES)) + 1):
             url = f"https://api.adzuna.com/v1/api/jobs/{country}/search/{page}"
+            print(f"   Adzuna: '{title}' page {page}", flush=True)
             try:
                 results = _get(url, params).get("results", [])
             except JobsAPIError as exc:
