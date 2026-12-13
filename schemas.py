@@ -26,3 +26,13 @@ class RequestCheck(BaseModel):
 class SearchPlan(BaseModel):
     titles: list[str] = Field(description="2-4 job title variants employers use for this role")
     max_days_old: int = Field(default=30, description="How recent postings must be, in days")
+
+
+class PostingSkills(BaseModel):
+    index: int = Field(description="The posting's number as given")
+    relevant: bool = Field(description="False only if this is clearly a different kind of job")
+    skills: list[str] = Field(default_factory=list, description="Skills named in the text")
+
+
+class BatchSkills(BaseModel):
+    postings: list[PostingSkills]

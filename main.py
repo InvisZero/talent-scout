@@ -1,4 +1,5 @@
 """Run from the terminal: python main.py"""
+import json
 import os
 import uuid
 
@@ -12,7 +13,8 @@ from graph import build_graph
 
 def main():
     load_dotenv()
-    llm = ChatGoogleGenerativeAI(model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"))
+    llm = ChatGoogleGenerativeAI(model=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+                                 timeout=60, max_retries=2)
     graph = build_graph(llm, MemorySaver())
     # The thread_id is how the checkpointer finds the paused run again.
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
@@ -34,12 +36,8 @@ def main():
     check = result["check"]
     print("\nRole:", check["role"])
     print("Country:", check["country_code"], "| Area:", check["where"] or "whole country")
-    postings = result["postings"]
-    print("\nPostings found:", len(postings))
-    print("With stated salary:",
-          sum(1 for p in postings if p["salary_min"] and not p["salary_is_predicted"]))
-    for p in postings[:5]:
-        print(f"  - {p['title']} | {p['company']} | {p['location']}")
+    print("\nPostings found:", len(result["postings"]))
+    print(json.dumps(result["analysis"], indent=2))
     print("Notes:")
     for note in result["run_notes"]:
         print("  -", note)

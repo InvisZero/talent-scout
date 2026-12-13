@@ -3,6 +3,7 @@ import time
 
 from langgraph.graph import END, START, StateGraph
 
+from analyse import fan_out, make_analyse_batch, merge_analysis
 from nodes import (clarify, finalize_request, intake, make_check_request,
                    route_after_check, route_country, unsupported_country)
 from search import broaden, finish_search, make_fetch, make_plan_search, route_after_fetch
@@ -43,9 +44,15 @@ def build_graph(llm, checkpointer):
     builder.add_conditional_edges(
         "finalize_request", route_country, ["plan_search", "unsupported_country"]
     )
-    builder.add_edge("unsupported_country", END)
+    builder.add_node("analyse_batch", logged("analyse_batch", make_analyse_batch(llm)))
+    builder.add_node("merge_analysis", logged("merge_analysis", merge_analysis))
+    builder.add_edge("unsupported_country", "merge_analysis")
     builder.add_edge("plan_search", "fetch")
     builder.add_conditional_edges("fetch", route_after_fetch, ["broaden", "finish_search"])
     builder.add_edge("broaden", "fetch")
-    builder.add_edge("finish_search", END)
+    builder.add_conditional_edges(
+        "finish_search", fan_out, ["analyse_batch", "merge_analysis"]
+    )
+    builder.add_edge("analyse_batch", "merge_analysis")
+    builder.add_edge("merge_analysis", END)
     return builder.compile(checkpointer=checkpointer)
