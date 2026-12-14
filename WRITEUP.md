@@ -11,8 +11,10 @@ Batch results use an `operator.add` reducer, so parallel `Send` tasks append to 
 My main rule: **the model handles judgement, code handles what must be consistent.**
 Gemini judges clarity and relevance, suggests titles, extracts skills and writes wording.
 Code controls the routing, date window and page depth, and calculates every figure and
-confidence tag. I fixed the date window and page depth after the same request returned
-96, then 44, postings.
+confidence tag. The date window and page depth were fixed in code after testing returned
+96, then 44, postings for the same request.
+
+An AI coding assistant wrote much of the code; I ran and tested it with real data.
 
 ## Human-in-the-loop
 If the role or location is ambiguous, `clarify` calls `interrupt()` with up to 3 questions.
@@ -22,10 +24,14 @@ start. After 2 rounds the agent proceeds with its best guess and records that.
 
 ## Failure modes
 - **Skills are badly undercounted.** Adzuna returns about 500 characters per description.
-  In one run SQL appeared in only 4 of 42 ads, which surely understates real demand.
-- **Pay evidence is thin.** In that run only 3 of 42 ads stated pay, so the salary band
+  In the Bangalore sample SQL appears in only 6 of 54 ads, which surely understates real demand.
+- **Pay evidence is thin.** In that sample only 4 of 54 ads state pay, so the salary band
   should not be relied on.
 - **The outlook is weakly grounded.** It is a model judgement; candidate supply is not measured.
+- **Employer names can mislead.** In the Texas sample "Indeed", a job site, is the top
+  "employer" with 54 ads, probably reposts. Job boards are not filtered out.
+- **A wider search once left the requested state.** Testing showed a "North Texas" brief
+  built on nationwide data. It now widens city, state, then country, and names the area.
 - **Results vary.** Suggested titles change between runs.
 - **Filtering is rough.** Seniority is judged from title words, remote is a keyword, and the
   30-posting check runs before irrelevant ads are removed.

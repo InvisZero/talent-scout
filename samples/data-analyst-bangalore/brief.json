@@ -1,72 +1,71 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "The hiring market for junior data analysts in Bangalore shows steady activity among prominent financial and technology employers. Companies are actively seeking professionals skilled in core technical languages and data visualization tools.",
+  "summary": "The Bangalore market for data professionals shows steady hiring activity with top employers seeking expertise in core technical skills such as database querying and programming languages. Salary disclosures are minimal among current job advertisements, indicating that compensation packages are often negotiated individually.",
   "insights": [
     {
-      "finding": "42 relevant postings found; 15 were posted in the last 7 days.",
-      "confidence": "Medium",
-      "postings_behind": 42
+      "finding": "54 relevant postings found; 21 were posted in the last 7 days.",
+      "confidence": "High",
+      "postings_behind": 54
     },
     {
-      "finding": "Top employers: Eurofins GSC IT DC (2), JPMorganChase (2), BlackRock (2), Smiths Detection (1), Fam (1).",
-      "confidence": "Medium",
-      "postings_behind": 8
-    },
-    {
-      "finding": "Median stated pay is INR 1,100,000 per year (middle 50%: INR 850,000 to 1,525,000 per year). 7% of ads state pay.",
+      "finding": "Top employers: TE Connectivity (3), Smiths Detection (2), Eurofins GSC IT DC (2), Target (2), Euromonitor (2).",
       "confidence": "Low",
-      "postings_behind": 3
+      "postings_behind": 11
     },
     {
-      "finding": "SQL is named in 4 of 42 ads checked.",
+      "finding": "Median stated pay is INR 1,525,000 per year (middle 50%: INR 1,237,500 to 1,687,500 per year). 7% of ads state pay.",
       "confidence": "Low",
       "postings_behind": 4
     },
     {
-      "finding": "Python is named in 3 of 42 ads checked.",
+      "finding": "SQL is named in 6 of 54 ads checked.",
+      "confidence": "Low",
+      "postings_behind": 6
+    },
+    {
+      "finding": "Python is named in 3 of 54 ads checked.",
       "confidence": "Low",
       "postings_behind": 3
     },
     {
-      "finding": "PySpark is named in 2 of 42 ads checked.",
+      "finding": "Power BI is named in 2 of 54 ads checked.",
       "confidence": "Low",
       "postings_behind": 2
     },
     {
-      "finding": "Dax is named in 1 of 42 ads checked.",
+      "finding": "PySpark is named in 2 of 54 ads checked.",
       "confidence": "Low",
-      "postings_behind": 1
+      "postings_behind": 2
     },
     {
-      "finding": "Power BI is named in 1 of 42 ads checked.",
+      "finding": "Planview is named in 2 of 54 ads checked.",
       "confidence": "Low",
-      "postings_behind": 1
+      "postings_behind": 2
     }
   ],
   "recommendations": {
-    "job_title": "Junior Data Analyst",
-    "salary_band": "INR 850,000 to 1,525,000 per year",
+    "job_title": "Data Analyst",
+    "salary_band": "INR 1,237,500 to 1,687,500 per year",
     "salary_confidence": "Low",
     "top_skills": [
       "SQL",
       "Python",
+      "Power BI",
       "PySpark",
-      "Dax",
-      "Power BI"
+      "Planview"
     ]
   },
   "outlook": {
     "rating": "Competitive",
-    "reason": "Many employers are vying for the same profile of skilled professionals based on current market demand."
+    "reason": "Based on employer demand and hiring volume, this outlook is a judgement."
   },
   "run_notes": {
     "questions_and_answers": [],
-    "postings_analysed": 42,
+    "postings_analysed": 54,
     "assumptions": [
-      "Location Bangalore is specific enough to search.",
-      "Removed 2 postings judged irrelevant.",
-      "Removed 18 postings whose title is not Junior level.",
+      "Assumed Karnataka for state",
+      "Removed 9 postings judged irrelevant.",
       "Ad text is truncated by the API, so skill counts are likely too low."
     ]
   }

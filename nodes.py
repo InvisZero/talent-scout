@@ -10,9 +10,9 @@ WORK_MODES = {"remote", "onsite", "hybrid"}
 CHECK_PROMPT = """You check a hiring request before a job-market search.
 
 The request is clear only if BOTH are true:
-- The role points to one kind of job. "Engineer" or "Manager" alone is not clear.
+- The role points to one kind of job. "Like Engineer" or "Manager" alone is not clear.
 - The location is specific enough to search. A whole country is fine. A large state
-  such as "Texas" is not clear unless the user said they want the whole state.
+  such as "Texas" is not clear unless the user said they want the whole state(or similar).
 
 If not clear, ask 1-3 short questions about only what is missing.
 Expand abbreviations (for example "sd1"), and ask the user to confirm if unsure.
