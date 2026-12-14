@@ -72,6 +72,8 @@ Judgement calls, not statistical tests. Below "Medium" is "Low".
 | Skill | postings naming it (High also needs 30% of ads checked) | 20 | 8 |
 | Employers | postings from the top employer | 10 | 5 |
 
+Why these thresholds: a figure from only a few ads can change a lot when one ad is added or removed, so small counts are Low. Pay needs 30% disclosure for High, because ads that state pay may not represent the rest. Skills need 30% of ads for High, because a count of 20 is weak evidence in a large sample. The exact cut-offs are judgement calls, and I have not validated them statistically.
+
 ## Known limitations
 
 - Adzuna returns only about 500 characters of each description, so skills are undercounted.
